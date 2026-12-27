@@ -180,6 +180,22 @@
             padding: 2.75rem max(5%, var(--safe-left)) 2.5rem max(5%, var(--safe-right));
             border-bottom: 1px solid var(--line-color);
         }
+        .statement-switch button {
+            background: transparent;
+            border: 0;
+            color: var(--muted-color);
+            font: inherit;
+            font-size: .9rem;
+            cursor: pointer;
+            padding: .75rem;
+        }
+        .statement-switch button[aria-pressed="true"] {
+            color: var(--text-color);
+            text-decoration: underline;
+            text-underline-offset: .3em;
+        }
+        .statement-copy { margin-top: 1rem; text-align: left; }
+        .statement-copy .hero-intro__text + p { margin-top: 1em; }
         .hero-intro__lead {
             margin: 0 0 1.35rem;
             font-size: clamp(1.02rem, 2.4vw, 1.2rem);
@@ -418,8 +434,39 @@
     </section>
 
     <section class="hero-intro" aria-label="Artist statement">
-        <p class="hero-intro__lead">Zhenghao Chen (Sparro) is an interdisciplinary artist working across chemically altered oil paintings on brass, modular synthesis, and sonic performance.</p>
-        <p class="hero-intro__text">Through corrosion, resonance, and material feedback, his work explores how perception is shaped by technological systems, ritual participation, and more-than-human forces. Combining sound, vibration, and self-generated mythologies, Chen creates evolving environments where paintings become resonant bodies and performance becomes a means of recalibrating perception within an increasingly synthetic world.</p>
+        <div class="statement-switch" role="group" aria-label="Artist statement language" hidden>
+            <button type="button" aria-controls="statement-en" aria-pressed="true" aria-label="English">EN</button>
+            <button type="button" aria-controls="statement-zh" aria-pressed="false" lang="zh-Hans">中文</button>
+        </div>
+        <div class="statement-copy" id="statement-en" lang="en">
+            <p class="hero-intro__lead">Sparro Chen is an interdisciplinary artist and a graduate of the Royal College of Art, London. His practice spans painting, sound, installation and performance, exploring the relationships between human perception, emotion, technology and the material world.</p>
+            <p class="hero-intro__text">Drawing on mythology, ritual and contemporary technological culture, Sparro investigates how people construct meaning and negotiate their relationship with forces that exceed their understanding or control. His work often emerges from an interest in the coexistence of rational systems and the persistent human desire for mystery, spirituality and enchantment.</p>
+            <p class="hero-intro__text">Inspired by the conductive touch interfaces of modular synthesisers, Sparro began working with brass as a painting surface. Through oil painting, chemical reactions and oxidation, he allows images to emerge from a negotiation between artistic intention and material unpredictability. The changing surfaces register the passage of time, while the acoustic properties of brass extend painting into the realm of sound and bodily experience.</p>
+            <p class="hero-intro__text">By bringing together seemingly disparate materials, technologies and symbolic systems, Sparro creates environments in which seeing, listening and feeling become intertwined. His practice considers how art might function as a contemporary form of ritual, through which our relationship with an increasingly technologically mediated world can be reconsidered.</p>
+        </div>
+        <div class="statement-copy" id="statement-zh" lang="zh-Hans">
+            <p class="hero-intro__lead">陈正豪（Sparro Chen）是一位跨学科艺术家，毕业于伦敦皇家艺术学院。他的创作涵盖绘画、声音、装置与行为表演，探索人类感知、情感、技术与物质世界之间的关系。</p>
+            <p class="hero-intro__text">通过对神话、仪式与当代技术文化的关注，陈正豪探究人类如何建构意义，以及如何与超出自身理解与掌控范围的力量建立关系。他的创作源于对一种共存现象的兴趣，即理性系统的发展与人类对于神秘性、精神性及复魅的持续渴望。</p>
+            <p class="hero-intro__text">受到模块化合成器导电触摸界面的启发，陈正豪开始使用黄铜作为绘画基底。通过油画、化学反应与氧化过程，图像在艺术家的主观意图与材料的不可预测性之间逐渐生成。不断变化的表面记录着时间的流逝，而黄铜的声学特性则将绘画延伸至声音与身体经验的领域。</p>
+            <p class="hero-intro__text">通过将看似彼此疏离的材料、技术与象征系统置于同一场域，陈正豪创造出观看、聆听与感受相互交织的环境。他的实践进一步思考，艺术能否作为一种当代仪式，使我们得以重新审视自身与一个日益受到技术中介的世界之间的关系。</p>
+        </div>
+        <script>
+        (function () {
+            const group = document.querySelector('.statement-switch');
+            const buttons = group.querySelectorAll('button');
+            function selectLanguage(selected) {
+                buttons.forEach(function (button) {
+                    button.setAttribute('aria-pressed', String(button === selected));
+                    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
+                });
+            }
+            buttons.forEach(function (button) {
+                button.addEventListener('click', function () { selectLanguage(button); });
+            });
+            selectLanguage(buttons[0]);
+            group.hidden = false;
+        })();
+        </script>
     </section>
 
     <section class="scroll-gallery" aria-label="Featured works">
